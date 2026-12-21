@@ -18,7 +18,7 @@ body {
   color: var(--text);
   font: 16px/1.45 system-ui, sans-serif;
 }
-main { max-width: 680px; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+main { max-width: 1200px; margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 2.5rem) 4rem; }
 main.narrow { max-width: 400px; }
 header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin-bottom: 1.25rem; }
 header h1 { margin: 0; line-height: 0; }
@@ -96,4 +96,9 @@ li + li { border-top: 1px solid var(--line); }
 @media (max-width: 480px) {
   .add { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .add button { grid-column: 1 / -1; }
+}
+
+@media (min-width: 900px) {
+  .add { grid-template-columns: minmax(0, 1fr) 12rem 12rem auto; }
+  .add .wide { grid-column: auto; }
 }
