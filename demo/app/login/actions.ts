@@ -45,6 +45,44 @@ export async function signUp(_: AuthState, formData: FormData): Promise<AuthStat
   redirect("/");
 }
 
+export async function requestPasswordReset(
+  _: AuthState,
+  formData: FormData
+): Promise<AuthState> {
+  const { email } = credentials(formData);
+  const origin = (await headers()).get("origin");
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${origin}/auth/reset`,
+  });
+  if (error) return { error: error.message, email };
+
+  // Worded so it doesn't reveal whether the account exists.
+  return {
+    message: `If ${email} has an account, a reset link is on its way. Open it in this browser.`,
+    email,
+  };
+}
+
+export async function updatePassword(
+  _: AuthState,
+  formData: FormData
+): Promise<AuthState> {
+  const { password } = credentials(formData);
+  if (password !== String(formData.get("repeat") ?? "")) {
+    return { error: "The passwords don’t match." };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) return { error: error.message };
+
+  // Sign out anyone still using the old password on other devices.
+  await supabase.auth.signOut({ scope: "others" });
+  revalidatePath("/", "layout");
+  redirect("/");
+}
+
 export async function signOut() {
   const supabase = await createClient();
   await supabase.auth.signOut({ scope: "local" });

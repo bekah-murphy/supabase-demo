@@ -28,9 +28,9 @@ export async function middleware(request: NextRequest) {
 
   const { data } = await supabase.auth.getClaims();
   const signedIn = Boolean(data?.claims);
-  const onLogin = request.nextUrl.pathname === "/login";
+  const signedOutPage = ["/login", "/forgot-password"].includes(request.nextUrl.pathname);
 
-  if (signedIn === onLogin) {
+  if (signedIn === signedOutPage) {
     const redirect = NextResponse.redirect(
       new URL(signedIn ? "/" : "/login", request.url)
     );
@@ -41,5 +41,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|chora-logo.svg|auth/callback).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|chora-logo.svg|auth/).*)"],
 };

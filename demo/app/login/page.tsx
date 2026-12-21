@@ -1,5 +1,5 @@
-import { Logo } from "../logo";
 import { LoginForm } from "./form";
+import { AuthShell } from "./shell";
 
 export const metadata = { title: "Sign in · Chora" };
 
@@ -10,16 +10,14 @@ export default async function LoginPage({
 }) {
   const { from } = await searchParams;
   return (
-    <main className="narrow">
-      <Logo />
-      <p className="muted">Your home maintenance checklist</p>
+    <AuthShell>
       <LoginForm
         initialMessage={
           from === "email"
-            ? "Sign in to continue. If that fails, your confirmation link may have expired."
+            ? "That link couldn’t sign you in. Try your password, or use “Forgot password?” to get a new link."
             : undefined
         }
       />
-    </main>
+    </AuthShell>
   );
 }

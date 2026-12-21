@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import Link from "next/link";
 import { signIn, signUp, type AuthState } from "./actions";
 
 export function LoginForm({ initialMessage }: { initialMessage?: string }) {
@@ -19,6 +20,11 @@ export function LoginForm({ initialMessage }: { initialMessage?: string }) {
           {creating ? "Sign in" : "Create an account"}
         </button>
       </p>
+      {!creating && (
+        <p className="muted">
+          <Link href="/forgot-password">Forgot password?</Link>
+        </p>
+      )}
     </>
   );
 }
