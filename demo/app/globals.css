@@ -21,7 +21,12 @@ body {
 main { max-width: 680px; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
 main.narrow { max-width: 400px; }
 header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin-bottom: 1.25rem; }
-header h1 { margin: 0; }
+header h1 { margin: 0; line-height: 0; }
+header p { margin: 0.25rem 0 0; }
+.logo { display: block; width: 9.5rem; height: auto; }
+.logo-house { fill: var(--accent); stroke: var(--accent); }
+.logo-check { fill: none; stroke: var(--bg); }
+.narrow .logo + p { margin: 0.25rem 0 2rem; }
 .account { display: flex; flex-wrap: wrap; gap: 0 0.75rem; align-items: baseline; font-size: 0.875rem; min-width: 0; overflow-wrap: anywhere; }
 .login { gap: 1rem; }
 .empty { margin-top: 1.5rem; }

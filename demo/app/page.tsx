@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase";
 import { TASK_COLUMNS } from "@/lib/tasks";
 import { Checklist } from "./checklist";
+import { Logo } from "./logo";
 import { signOut } from "./login/actions";
 
 export const dynamic = "force-dynamic";
@@ -20,7 +21,10 @@ export default async function Home() {
   return (
     <main>
       <header>
-        <h1>Home maintenance</h1>
+        <div>
+          <h1><Logo /></h1>
+          <p className="muted">Your home maintenance checklist</p>
+        </div>
         <form action={signOut} className="account">
           <span className="muted">{auth.claims.email}</span>
           <button type="submit" className="link">Sign out</button>

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata = {
-  title: "Home maintenance",
+  title: "Chora",
   description: "A checklist of home maintenance tasks and when they are due.",
 };
 

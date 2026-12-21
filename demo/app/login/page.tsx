@@ -1,6 +1,7 @@
+import { Logo } from "../logo";
 import { LoginForm } from "./form";
 
-export const metadata = { title: "Sign in · Home maintenance" };
+export const metadata = { title: "Sign in · Chora" };
 
 export default async function LoginPage({
   searchParams,
@@ -10,7 +11,8 @@ export default async function LoginPage({
   const { from } = await searchParams;
   return (
     <main className="narrow">
-      <p className="muted">Home maintenance</p>
+      <Logo />
+      <p className="muted">Your home maintenance checklist</p>
       <LoginForm
         initialMessage={
           from === "email"
