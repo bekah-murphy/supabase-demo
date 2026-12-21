@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore, useTransition } from "react";
-import { addTask, completeTask, restoreTask } from "./actions";
+import { addStarterTasks, addTask, completeTask, restoreTask } from "./actions";
 import {
   REPEAT_OPTIONS,
+  STARTER_TASKS,
   daysBetween,
   dueLabel,
   formatDay,
@@ -69,6 +70,14 @@ export function Checklist({ tasks }: { tasks: Task[] }) {
     });
   }
 
+  function addStarters() {
+    setBusyId(null);
+    startTransition(async () => {
+      const { error } = await addStarterTasks(localToday());
+      setNotice(error ? { text: error, isError: true } : { text: "Added four starter tasks." });
+    });
+  }
+
   function submit(event: React.FormEvent<HTMLFormElement>) {
     // Handled here rather than with `action` so a failed save keeps the input.
     event.preventDefault();
@@ -87,7 +96,7 @@ export function Checklist({ tasks }: { tasks: Task[] }) {
 
   return (
     <>
-      <form ref={form} onSubmit={submit} className="add">
+      <form ref={form} onSubmit={submit} className="fields add">
         <label className="wide">
           Task
           <input name="title" required maxLength={120} placeholder="Clean the gutters" />
@@ -116,7 +125,15 @@ export function Checklist({ tasks }: { tasks: Task[] }) {
         )}
       </div>
 
-      {groups.length === 0 && <p className="muted">No tasks yet. Add your first one above.</p>}
+      {groups.length === 0 && (
+        <div className="empty">
+          <p>No tasks yet. Add your first one above, or start with these:</p>
+          <p className="muted">{STARTER_TASKS.map((t) => t.title).join(", ")}</p>
+          <button type="button" className="link" disabled={pending} onClick={addStarters}>
+            Add four starter tasks
+          </button>
+        </div>
+      )}
 
       {groups.map((group) => (
         <section key={group.name}>

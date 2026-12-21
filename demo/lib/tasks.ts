@@ -17,6 +17,13 @@ export const REPEAT_OPTIONS = [
   { value: "", label: "Just once" },
 ];
 
+export const STARTER_TASKS = [
+  { title: "Test safety alarms", interval_months: 1 },
+  { title: "Change furnace filter", interval_months: 3 },
+  { title: "Clean exterior vents", interval_months: 12 },
+  { title: "Check propane tank", interval_months: 1 },
+];
+
 export function repeatLabel(months: number | null) {
   const option = REPEAT_OPTIONS.find((o) => o.value === String(months ?? ""));
   return option?.label ?? `Every ${months} months`;

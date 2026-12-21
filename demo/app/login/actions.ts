@@ -1,0 +1,53 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase";
+
+export type AuthState = { error?: string; message?: string; email?: string };
+
+function credentials(formData: FormData) {
+  return {
+    email: String(formData.get("email") ?? "").trim(),
+    password: String(formData.get("password") ?? ""),
+  };
+}
+
+export async function signIn(_: AuthState, formData: FormData): Promise<AuthState> {
+  const { email, password } = credentials(formData);
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) return { error: error.message, email };
+
+  revalidatePath("/", "layout");
+  redirect("/");
+}
+
+export async function signUp(_: AuthState, formData: FormData): Promise<AuthState> {
+  const { email, password } = credentials(formData);
+  const origin = (await headers()).get("origin");
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: `${origin}/auth/callback` },
+  });
+  if (error) return { error: error.message, email };
+
+  if (!data.session) {
+    return {
+      message: `Check ${email} for a confirmation link, then sign in. If you already have an account, just sign in.`,
+      email,
+    };
+  }
+  revalidatePath("/", "layout");
+  redirect("/");
+}
+
+export async function signOut() {
+  const supabase = await createClient();
+  await supabase.auth.signOut({ scope: "local" });
+  revalidatePath("/", "layout");
+  redirect("/login");
+}

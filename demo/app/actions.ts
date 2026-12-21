@@ -1,8 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { supabase } from "@/lib/supabase";
-import { TASK_COLUMNS, type Task } from "@/lib/tasks";
+import { createClient } from "@/lib/supabase";
+import { STARTER_TASKS, TASK_COLUMNS, type Task } from "@/lib/tasks";
 
 type Result = { error?: string; task?: Task };
 
@@ -14,6 +14,7 @@ export async function addTask(formData: FormData): Promise<Result> {
   if (!title) return { error: "Enter a task name." };
   if (!due) return { error: "Choose a due date." };
 
+  const supabase = await createClient();
   const { error } = await supabase.from("maintenance_tasks").insert({
     title,
     interval_months: repeat ? Number(repeat) : null,
@@ -25,7 +26,19 @@ export async function addTask(formData: FormData): Promise<Result> {
   return {};
 }
 
+export async function addStarterTasks(dueOn: string): Promise<Result> {
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("maintenance_tasks")
+    .insert(STARTER_TASKS.map((task) => ({ ...task, next_due_on: dueOn })));
+  if (error) return { error: `Could not add the tasks: ${error.message}` };
+
+  revalidatePath("/");
+  return {};
+}
+
 export async function completeTask(id: number, doneOn: string): Promise<Result> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .rpc("complete_maintenance_task", { task_id: id, done_on: doneOn })
     .select(TASK_COLUMNS)
@@ -42,6 +55,7 @@ export async function restoreTask(
   nextDueOn: string,
   lastCompletedOn: string | null
 ): Promise<Result> {
+  const supabase = await createClient();
   const { error } = await supabase
     .from("maintenance_tasks")
     .update({ next_due_on: nextDueOn, last_completed_on: lastCompletedOn })
