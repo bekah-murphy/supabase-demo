@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { followEmailLink } from "@/lib/email-link";
+import { finishSignIn } from "@/lib/finish-sign-in";
 
-// Where the link in the confirmation email lands.
-export const GET = (request: NextRequest) => followEmailLink(request, "/");
+// Where Google sign-in and the link in the confirmation email land.
+export const GET = (request: NextRequest) => finishSignIn(request, "/");

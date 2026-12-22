@@ -13,8 +13,8 @@ export default async function LoginPage({
     <AuthShell>
       <LoginForm
         initialMessage={
-          from === "email"
-            ? "That link couldn’t sign you in. Try your password, or use “Forgot password?” to get a new link."
+          from === "failed"
+            ? "We couldn’t sign you in. Please try again. If you followed an emailed link, use “Forgot password?” to get a new one."
             : undefined
         }
       />

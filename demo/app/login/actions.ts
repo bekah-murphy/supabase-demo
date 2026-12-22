@@ -24,6 +24,17 @@ export async function signIn(_: AuthState, formData: FormData): Promise<AuthStat
   redirect("/");
 }
 
+export async function signInWithGoogle(): Promise<AuthState> {
+  const origin = (await headers()).get("origin");
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${origin}/auth/callback` },
+  });
+  if (error) return { error: error.message };
+  redirect(data.url);
+}
+
 export async function signUp(_: AuthState, formData: FormData): Promise<AuthState> {
   const { email, password } = credentials(formData);
   const origin = (await headers()).get("origin");

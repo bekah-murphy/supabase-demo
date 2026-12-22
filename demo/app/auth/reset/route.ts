@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { followEmailLink } from "@/lib/email-link";
+import { finishSignIn } from "@/lib/finish-sign-in";
 
 // Where the link in the password reset email lands.
-export const GET = (request: NextRequest) => followEmailLink(request, "/reset-password");
+export const GET = (request: NextRequest) => finishSignIn(request, "/reset-password");
